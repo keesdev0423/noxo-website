@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noxo — Your problem, our code, real solutions.</title>
+  <meta name="description" content="Noxo es un equipo joven de desarrolladores que convierte las necesidades de tu empresa en apps y soluciones digitales reales."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:     #4C43C0;
+      --purple-mid: #7F77DD;
+      --purple-light: #EEEDFE;
+      --dark:       #0d0c14;
+      --dark2:      #13111e;
+      --dark3:      #1c1929;
+      --off-white:  #f0eefc;
+      --muted:      rgba(240,238,252,0.45);
+      --border:     rgba(127,119,221,0.18);
+      --font-head:  'Syne', sans-serif;
+      --font-body:  'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--off-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,12,20,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 36px; height: 36px; background: var(--purple);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: #fff;
+    }
+    .nav-logo-text {
+      font-family: var(--font-head); font-size: 20px; font-weight: 700;
+      color: var(--off-white); letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--off-white); }
+    .nav-cta {
+      background: var(--purple); color: #fff; border: none; cursor: pointer;
+      font-family: var(--font-body); font-size: 14px; font-weight: 500;
+      padding: .6rem 1.4rem; border-radius: 8px; transition: background .2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--purple-mid); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(76,67,192,0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(127,119,221,0.12) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(127,119,221,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127,119,221,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+    }
+    .hero-badge {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(127,119,221,0.35);
+      background: rgba(76,67,192,0.12);
+      padding: .4rem 1rem; border-radius: 999px;
+      font-size: 13px; color: var(--purple-mid);
+      margin-bottom: 2rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--purple-mid);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform: scale(1); }
+      50% { opacity:.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      position: relative; z-index: 1;
+      font-family: var(--font-head); font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+      color: var(--off-white);
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero h1 span { color: var(--purple-mid); }
+    .hero-sub {
+      position: relative; z-index: 1;
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted);
+      max-width: 540px; line-height: 1.7; margin: 1.5rem auto 0;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      position: relative; z-index: 1;
+      display: flex; gap: 12px; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--purple); color: #fff;
+      border: none; cursor: pointer;
+      font-family: var(--font-body); font-size: 15px; font-weight: 500;
+      padding: .85rem 2rem; border-radius: 10px; transition: background .2s, transform .15s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: #5d54d4; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--off-white);
+      border: 1px solid var(--border); cursor: pointer;
+      font-family: var(--font-body); font-size: 15px;
+      padding: .85rem 2rem; border-radius: 10px; transition: border-color .2s, transform .15s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--purple-mid); transform: translateY(-1px); }
+    .hero-scroll {
+      position: relative; z-index: 1;
+      margin-top: 4rem; font-size: 12px; color: var(--muted); letter-spacing: .1em;
+      animation: fadeUp .7s .5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      color: var(--purple-mid); text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: var(--off-white);
+      max-width: 680px;
+    }
+    .section-title span { color: var(--purple-mid); }
+    .section-sub {
+      font-size: 1rem; color: var(--muted); max-width: 520px;
+      line-height: 1.7; margin-top: 1rem;
+    }
+
+    /* ── SERVICES ── */
+    #servicios { background: var(--dark2); }
+    .services-header { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: border-color .25s, transform .2s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(76,67,192,0.15), transparent 70%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .service-card:hover { border-color: rgba(127,119,221,0.5); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(76,67,192,0.2); border: 1px solid rgba(76,67,192,0.35);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--purple-mid); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 {
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+      color: var(--off-white); margin-bottom: .5rem;
+    }
+    .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── HOW ── */
+    #como { background: var(--dark); }
+    .how-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center; margin-top: 3rem;
+    }
+    .how-steps { display: flex; flex-direction: column; gap: 2rem; }
+    .how-step { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .how-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(76,67,192,0.15); border: 1px solid rgba(76,67,192,0.4);
+      font-family: var(--font-head); font-size: 13px; font-weight: 700;
+      color: var(--purple-mid); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .how-step h4 {
+      font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+      color: var(--off-white); margin-bottom: .3rem;
+    }
+    .how-step p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+    .how-visual {
+      background: var(--dark3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .how-visual-inner { text-align: center; }
+    .how-visual-logo {
+      width: 64px; height: 64px; background: var(--purple);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 34px; font-weight: 700; color: #fff;
+      margin: 0 auto 1.25rem;
+    }
+    .how-visual h3 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 800;
+      color: var(--off-white); letter-spacing: -0.5px;
+    }
+    .how-visual p { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+
+    /* ── TECH STACK ── */
+    #stack { background: var(--dark2); }
+    .stack-grid {
+      display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem;
+    }
+    .stack-pill {
+      border: 1px solid var(--border);
+      background: rgba(76,67,192,0.07);
+      color: var(--muted); font-size: 13px;
+      padding: .45rem 1rem; border-radius: 999px;
+      transition: border-color .2s, color .2s;
+    }
+    .stack-pill:hover { border-color: var(--purple-mid); color: var(--off-white); }
+
+    /* ── CONTACT ── */
+    #contacto { background: var(--dark); }
+    .contact-wrap {
+      max-width: 600px;
+      background: var(--dark3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem;
+      margin-top: 3rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block; font-size: 13px; color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: .75rem 1rem;
+      color: var(--off-white); font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color .2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--purple-mid); }
+    .form-group select option { background: var(--dark3); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; background: var(--purple); color: #fff;
+      border: none; cursor: pointer; font-family: var(--font-body);
+      font-size: 15px; font-weight: 500;
+      padding: .9rem; border-radius: 10px; transition: background .2s;
+      margin-top: .5rem;
+    }
+    .btn-submit:hover { background: #5d54d4; }
+    #form-msg {
+      font-size: 13px; text-align: center; margin-top: 1rem;
+      color: #6ee7b7; display: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo-icon {
+      width: 28px; height: 28px; background: var(--purple);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 14px; font-weight: 700; color: #fff;
+    }
+    .footer-logo-text {
+      font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--off-white);
+    }
+    .footer-copy { font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--off-white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .how-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">N</div>
+      <span class="nav-logo-text">noxo</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#como">Cómo trabajamos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Hablemos</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Equipo disponible · Colombia
+    </div>
+    <h1>Your problem,<br/><span>our code.</span></h1>
+    <p class="hero-sub">Somos un equipo joven de desarrolladores que convierte las necesidades de tu empresa en apps y soluciones digitales reales.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Empezar proyecto</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+    <p class="hero-scroll">↓ SCROLL</p>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="services-header">
+      <p class="section-label">Lo que hacemos</p>
+      <h2 class="section-title">Soluciones digitales <span>a tu medida</span></h2>
+      <p class="section-sub">Desde una app móvil hasta una plataforma empresarial completa. Tomamos tu idea y la convertimos en producto.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Desarrollo web</h3>
+        <p>Sitios y aplicaciones web modernas, rápidas y escalables. Frontend y backend integrados desde el primer día.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Apps móviles</h3>
+        <p>Aplicaciones iOS y Android nativas o multiplataforma con React Native o Flutter. Experiencias pulidas para tus usuarios.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Software a medida</h3>
+        <p>Sistemas internos, automatizaciones, integraciones con APIs o ERPs. Cualquier necesidad operativa convertida en software.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>MVPs rápidos</h3>
+        <p>¿Tienes una idea de negocio? Lanzamos tu producto mínimo viable en semanas para validar en el mercado real.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>APIs y backend</h3>
+        <p>Diseño e implementación de APIs REST o GraphQL, bases de datos, autenticación y arquitecturas cloud.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Consultoría tech</h3>
+        <p>Te ayudamos a elegir la mejor tecnología para tu proyecto, optimizar tu arquitectura y escalar tu equipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJAMOS -->
+  <section id="como">
+    <p class="section-label">Proceso</p>
+    <h2 class="section-title">Cómo <span>trabajamos</span></h2>
+    <div class="how-grid">
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-num">01</div>
+          <div>
+            <h4>Escuchamos tu problema</h4>
+            <p>Una llamada o reunión para entender tu negocio, tus usuarios y qué solución necesitas. Sin tecnicismos innecesarios.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">02</div>
+          <div>
+            <h4>Proponemos y cotizamos</h4>
+            <p>Enviamos una propuesta clara: alcance, tecnología, tiempos y precio. Sin sorpresas.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">03</div>
+          <div>
+            <h4>Desarrollamos y mostramos</h4>
+            <p>Trabajamos en sprints cortos y te mostramos avances reales cada semana. Tú siempre sabes en qué estamos.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">04</div>
+          <div>
+            <h4>Entregamos y acompañamos</h4>
+            <p>Lanzamos tu producto y seguimos contigo en el crecimiento. Real solutions, not just code.</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div class="how-visual-inner">
+          <div class="how-visual-logo">N</div>
+          <h3>noxo</h3>
+          <p>Your problem, our code,<br/>real solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <p class="section-label">Tecnologías</p>
+    <h2 class="section-title">Nuestro <span>stack</span></h2>
+    <p class="section-sub">Usamos las herramientas correctas para cada proyecto. No nos casamos con una sola tecnología.</p>
+    <div class="stack-grid">
+      <span class="stack-pill">React</span>
+      <span class="stack-pill">Next.js</span>
+      <span class="stack-pill">React Native</span>
+      <span class="stack-pill">Flutter</span>
+      <span class="stack-pill">Node.js</span>
+      <span class="stack-pill">Express</span>
+      <span class="stack-pill">FastAPI</span>
+      <span class="stack-pill">Python</span>
+      <span class="stack-pill">TypeScript</span>
+      <span class="stack-pill">PostgreSQL</span>
+      <span class="stack-pill">MongoDB</span>
+      <span class="stack-pill">Firebase</span>
+      <span class="stack-pill">Supabase</span>
+      <span class="stack-pill">AWS</span>
+      <span class="stack-pill">Docker</span>
+      <span class="stack-pill">Git</span>
+      <span class="stack-pill">Tailwind CSS</span>
+      <span class="stack-pill">GraphQL</span>
+      <span class="stack-pill">REST APIs</span>
+      <span class="stack-pill">Stripe</span>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <p class="section-label">Contacto</p>
+    <h2 class="section-title">¿Listo para <span>construir?</span></h2>
+    <p class="section-sub">Cuéntanos tu idea o necesidad. Te respondemos en menos de 24 horas.</p>
+    <div class="contact-wrap">
+      <form id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required/>
+          </div>
+          <div class="form-group">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Tu empresa (opcional)"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="servicio">¿Qué necesitas?</label>
+          <select id="servicio" name="servicio">
+            <option value="">Selecciona un servicio</option>
+            <option>Desarrollo web</option>
+            <option>App móvil</option>
+            <option>Software a medida</option>
+            <option>MVP rápido</option>
+            <option>API / Backend</option>
+            <option>Consultoría</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Cuéntanos tu proyecto</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Describe brevemente tu idea o necesidad..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Enviar mensaje →</button>
+        <p id="form-msg">¡Mensaje enviado! Te contactamos pronto. 🚀</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <div class="footer-logo-icon">N</div>
+      <span class="footer-logo-text">noxo</span>
+    </div>
+    <p class="footer-copy">© 2025 Noxo. Your problem, our code, real solutions.</p>
+    <div class="footer-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      const data = {
+        nombre: this.nombre.value,
+        empresa: this.empresa.value,
+        email: this.email.value,
+        servicio: this.servicio.value,
+        mensaje: this.mensaje.value,
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          document.getElementById('form-msg').style.display = 'block';
+          this.reset();
+        } else {
+          alert('Hubo un error. Intenta de nuevo.');
+        }
+      } catch {
+        document.getElementById('form-msg').style.display = 'block';
+        this.reset();
+      }
+
+      btn.textContent = 'Enviar mensaje →';
+      btn.disabled = false;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .how-step, .stack-pill').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
