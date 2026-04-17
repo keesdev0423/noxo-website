@@ -21,7 +21,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ── Servir frontend estático ────────────
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(path.join(__dirname, '../public')));
 
 // ── Almacenamiento en memoria (reemplazar por DB real) ──
 const contacts = [];
@@ -118,7 +118,7 @@ app.get('/api/health', (_, res) => {
 
 // ── Catch-all → frontend ────────────────
 app.get('*', (_, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // ── Arrancar servidor ───────────────────
